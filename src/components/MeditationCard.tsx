@@ -102,7 +102,7 @@ export const MeditationCard = defineComponent({
         </div>
 
         {/* Theme — handwritten feel */}
-        <h2 class="font-handwritten text-3xl text-center text-taupe leading-snug">
+        <h2 class="font-scripture text-3xl text-center text-fg leading-snug tracking-wide">
           {props.day.theme}
         </h2>
 
