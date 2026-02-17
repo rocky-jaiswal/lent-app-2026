@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Sacramento&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500;600&display=swap");
+
+@variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-sage: var(--sage);
+  --color-lavender: var(--lavender);
+  --color-mist: var(--mist);
+  --color-taupe: var(--taupe);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-muted: var(--muted);
+  --font-display: "Sacramento", cursive;
+  --font-handwritten: "Kalam", cursive;
+  --font-scripture: "Lora", Georgia, serif;
+  --font-body: "Merriweather", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --bg: #f7f6f3;
+  --fg: #8e7d6b;
+  --sage: #c3d3c2;
+  --lavender: #c8b8db;
+  --mist: #b8c9d2;
+  --taupe: #8e7d6b;
+  --card-bg: #ffffff;
+  --card-border: #e8e2da;
+  --muted: #b5a999;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1c1a17;
+  --fg: #d4ccc2;
+  --sage: #3a4a39;
+  --lavender: #3d3548;
+  --mist: #2e3a40;
+  --taupe: #b5a999;
+  --card-bg: #252220;
+  --card-border: #3a3530;
+  --muted: #7a7060;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s, color 0.3s;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slide transitions for day navigation */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all 0.25s ease;
+}
+
+.slide-left-enter-from {
+  opacity: 0;
+  transform: translateX(30px);
+}
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
